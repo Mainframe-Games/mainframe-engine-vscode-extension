@@ -10,7 +10,7 @@
   "homepage": "https://github.com/Mainframe-Games/mainframe-engine-vscode-extension#readme",
   "bugs": { "url": "https://github.com/Mainframe-Games/mainframe-engine-vscode-extension/issues" },
   "keywords": ["mainframe", "rmlui", "rml", "rcss", "game engine", "preview", "mfscene"],
-  "galleryBanner": { "color": "#1e1f3a", "theme": "dark" },
+  "galleryBanner": { "color": "#172554", "theme": "dark" },
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Visualization", "Programming Languages", "Other"],
   "main": "./extension.js",
