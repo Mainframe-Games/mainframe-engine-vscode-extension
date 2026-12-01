@@ -48,8 +48,8 @@
     ],
     "taskDefinitions": [{ "type": "mainframe", "properties": {} }],
     "commands": [
-      { "command": "mainframe.play", "title": "Play Game", "category": "Mainframe", "icon": "$(play)" },
-      { "command": "mainframe.debug", "title": "Debug Game", "category": "Mainframe", "icon": "$(debug-alt)" },
+      { "command": "mainframe.play", "title": "Play Mainframe Game", "category": "Mainframe", "icon": "icons/play.svg" },
+      { "command": "mainframe.debug", "title": "Debug Mainframe Game", "category": "Mainframe", "icon": "icons/debug.svg" },
       { "command": "mainframe.openSource", "title": "Open Source", "category": "Mainframe", "icon": "$(go-to-file)" },
       { "command": "mainframe.showPreview", "title": "Open Preview", "category": "Mainframe", "icon": "$(open-preview)" },
       { "command": "mainframe.showPreviewToSide", "title": "Open Preview to the Side", "category": "Mainframe", "icon": "$(open-preview)" },
