@@ -2,5 +2,7 @@ sample/**
 test.js
 docs/**
 .superpowers/**
+.github/**
 .gitignore
+images/icon.svg
 *.vsix

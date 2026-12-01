@@ -1,12 +1,18 @@
 {
-  "name": "mainframe-vscode",
-  "displayName": "Mainframe",
-  "description": "Mainframe engine tools: engine-rendered previews of RmlUi documents and scenes, file icons, JSON highlighting for Mainframe files.",
-  "version": "0.1.4",
-  "publisher": "local",
+  "name": "mainframe-engine-extension",
+  "displayName": "Mainframe Engine Extension",
+  "description": "Mainframe engine tools: preview RmlUi UI and scenes exactly as the engine renders them, an instant RML/RCSS draft preview, and icons + JSON highlighting for .mfscene, .mfres and .mfproj files.",
+  "version": "0.2.0",
+  "publisher": "mainframe-games",
   "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/Mainframe-Games/mainframe-engine-vscode-extension" },
+  "homepage": "https://github.com/Mainframe-Games/mainframe-engine-vscode-extension#readme",
+  "bugs": { "url": "https://github.com/Mainframe-Games/mainframe-engine-vscode-extension/issues" },
+  "keywords": ["mainframe", "rmlui", "rml", "rcss", "game engine", "preview", "mfscene"],
+  "galleryBanner": { "color": "#1e1f3a", "theme": "dark" },
   "engines": { "vscode": "^1.80.0" },
-  "categories": ["Visualization", "Programming Languages"],
+  "categories": ["Visualization", "Programming Languages", "Other"],
   "main": "./extension.js",
   "capabilities": {
     "untrustedWorkspaces": { "supported": true }
@@ -77,6 +83,6 @@
   },
   "scripts": {
     "test": "node test.js",
-    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+    "package": "npx --yes @vscode/vsce package"
   }
 }

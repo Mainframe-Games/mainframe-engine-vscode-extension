@@ -1,42 +1,81 @@
-# Mainframe for VS Code
+# Mainframe Engine Extension
 
-Tools for Mainframe engine projects: see UI and scenes as the engine draws them, without leaving the editor.
+VS Code tools for **Mainframe engine** projects. See your game UI and scenes exactly as the engine draws them, without leaving the editor, and make Mainframe's own files easy to spot and read.
 
-## Previews
+## Features at a glance
 
-- **`.rml` files** open straight into a preview (with `"*.rml": "mainframe.rmlPreview"` in `workbench.editorAssociations`), or use the preview button / `Cmd+K V`. `Open Source` (top right) goes back to the text.
-- **`.mfscene` files** open as JSON; the preview button / `Cmd+K V` shows the engine render of that scene.
-- Title-bar buttons on a preview:
-  - **Show Engine Render / Show Draft Preview**: switch between the two views (scenes only have Engine).
-  - **Choose Scene…**: which scene renders behind this `.rml`. Default: same number (`hud1.rml` → `shot1.mfscene`), else the project's `mainScene`. Remembered per file.
-  - **Render Again**.
+| Feature | What you get |
+|---|---|
+| **Engine preview** | The real engine renders a scene (with your RmlUi HUD on top) and the frame appears next to your code. Pixel-exact: same renderer, shaders, fonts and scene logic as the game. |
+| **Draft preview** | An instant HTML approximation of an `.rml` document that updates as you type, laid out at your game's resolution. |
+| **Scene preview** | Open any `.mfscene` and render it through the engine. |
+| **File icons** | Distinct icons for `.rml`, `.rcss`, `.mfscene`, `.mfres` and `.mfproj` (vscode-icons theme). |
+| **Syntax highlighting** | `.mfscene`, `.mfres` and `.mfproj` get JSON highlighting, folding, formatting and bracket matching. |
 
-### Engine view
+## Engine preview
 
-Runs the game and saves one frame:
+The Engine view runs your game for a moment and captures one frame:
 
 ```bash
-dotnet run --project <launcher.csproj> -- --scene <scene> --screenshot <png> --hidden --max-frames 30 --no-log-file
+dotnet run --project <launcher.csproj> -- --scene <scene> --screenshot <frame.png> --hidden --max-frames 30 --no-log-file
 ```
 
-- Pixel-exact: the real RmlUi, real scene, real fonts. ~3–6 s per frame.
-- Re-renders when any file in the project changes (saves here, or edits by other tools). Build output (`bin/`, `obj/`, `.mainframe/`) is ignored. A newer change cancels the render in progress.
-- The project is the nearest folder above the file with `project.mfproj`. The launcher is the `.csproj` whose code calls `GameHost.Run`; override with `mainframe.runProject`.
-- Frames are written to the system temp folder (`mainframe-vscode-frames`).
+- **Exact.** It is the engine itself: real RmlUi layout, real scene, real post-processing. What you see is what ships.
+- **Automatic.** Re-renders whenever a file in the project changes, whether saved in VS Code (every typing pause with auto save) or edited by another tool. Build output (`bin/`, `obj/`, `.mainframe/`) is ignored, so a render never triggers itself.
+- **Fast enough to keep open.** About 3–6 seconds per frame on a typical project, including the incremental build.
+- **Safe.** One render per project at a time, so two previews never fight over the same build. A newer change cancels the render in progress, and a render that hangs is stopped after 60 seconds.
+- **Clear errors.** A failed build or a missing .NET SDK shows the last lines of output in the preview.
 
-### Draft view
+### Which scene is behind my HUD?
 
-Instant HTML approximation of the RML/RCSS, updated as you type:
+UI documents are often attached to scenes in code, so the extension guesses and lets you choose:
 
-- Laid out at `ui.referenceResolution` from `project.mfproj` (or `mainframe.resolution`), scaled to fit the pane.
-- Handled: `dp` units, `decorator: image(...)`, `horizontal-/vertical-gradient` decorators, 0-255 `rgba()` alpha, RCSS border shorthands, RmlUi tween names in animations, RmlUi's "no default styles" behaviour, relative paths and `/Assets/...` paths.
-- Fonts: every `.ttf`/`.otf` in the project is loaded under its real family name.
-- Not handled: `<template>`, `@spritesheet`, `tiled-box` and other decorators, data bindings, custom engine elements, the scene behind the HUD (use Engine for that).
+1. A scene whose name has the same number as the document (`hud2.rml` → `shot2.mfscene`).
+2. Otherwise the project's `mainScene` from `project.mfproj`.
+3. **Choose Scene…** (title bar) picks any `.mfscene` in the project. The choice is remembered per document.
 
-## Files
+## Draft preview
 
-- `.mfscene`, `.mfres`, `.mfproj` are highlighted, folded and formatted as JSON.
-- Icons (vscode-icons theme): copy `icons/*.svg` to `~/Library/Application Support/Code/User/vsicons-custom-icons/` and add to settings:
+The Draft view converts RML/RCSS to HTML/CSS and renders it instantly, on every keystroke. Use it for fast layout work, then switch to Engine to confirm.
+
+- Laid out at `ui.referenceResolution` from `project.mfproj` (e.g. 1920×1080) and scaled to fit the pane.
+- Loads every `.ttf`/`.otf` font in the project under its real family name, standing in for the engine's font registration.
+- Resolves relative paths and project-rooted paths like `/Assets/UI/hud.rcss`.
+- Handles RCSS differences: `dp` units, `decorator: image(...)`, horizontal/vertical gradient decorators, 0–255 `rgba()` alpha, border shorthands without a style, RmlUi tween names in animations, and RmlUi's "no default styles" behaviour.
+- Not covered (use Engine for these): `<template>`, `@spritesheet` sprites, `tiled-box` and other decorators, data bindings, custom engine elements, and the scene behind the UI.
+
+## How to use
+
+| To… | Do this |
+|---|---|
+| Preview an `.rml` file | Click the preview button in the editor title bar, or `Cmd+K V` (side) / `Cmd+Shift+V` (same tab). |
+| Open `.rml` files straight into the preview | Add `"*.rml": "mainframe.rmlPreview"` to `workbench.editorAssociations`. **Open Source** (title bar) goes back to the text. |
+| Switch Draft ↔ Engine | **Show Engine Render** / **Show Draft Preview** in the preview's title bar. |
+| Pick the scene behind the UI | **Choose Scene…** in the Engine view's title bar. |
+| Render again now | **Render Again** in the Engine view's title bar. |
+| Preview a scene | Open the `.mfscene`, then the preview button or `Cmd+K V`. |
+
+The side preview follows whichever `.rml` or `.mfscene` editor has focus, like the Markdown preview.
+
+## Requirements
+
+- A Mainframe project: a folder with `project.mfproj` above the file you preview.
+- The [.NET SDK](https://dotnet.microsoft.com/download) for the Engine view (found on `PATH` or in the usual install folders).
+- The Draft view and file features need nothing else.
+
+## Settings
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `mainframe.runProject` | *(empty)* | `.csproj` that launches the game, relative to the folder with `project.mfproj`. Empty: the project whose code calls `GameHost.Run`. |
+| `mainframe.resolution` | `1920x1080` | Draft layout size when `project.mfproj` has no `ui.referenceResolution`. |
+
+## File icons
+
+The icons are for the **vscode-icons** theme, which only takes custom icons from its own folder:
+
+1. Copy the `icons/*.svg` files from this repository to `~/Library/Application Support/Code/User/vsicons-custom-icons/` (macOS; on Windows `%APPDATA%\Code\User\vsicons-custom-icons\`, on Linux `~/.config/Code/User/vsicons-custom-icons/`).
+2. Add to your settings:
 
 ```json
 "vsicons.associations.files": [
@@ -48,10 +87,16 @@ Instant HTML approximation of the RML/RCSS, updated as you type:
 ]
 ```
 
-## Build / install
+## Development
 
 ```bash
-node test.js
-npm run package
-code --install-extension mainframe-vscode-*.vsix
+node test.js                       # converter, project discovery and engine runner tests
+npm run package                    # builds mainframe-engine-extension-<version>.vsix
+code --install-extension mainframe-engine-extension-*.vsix
 ```
+
+Releases: push a `v*` tag matching `package.json`'s version (e.g. `v0.2.0`) and CI publishes to the Visual Studio Marketplace.
+
+## License
+
+MIT
