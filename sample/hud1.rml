@@ -1,0 +1,14 @@
+<rml>
+<head>
+	<title>HUD</title>
+	<link type="text/rcss" href="hud.rcss"/>
+	<style>
+		.score { font-weight: bold; color: #ffd24a; margin-left: 16dp; }
+	</style>
+</head>
+<body>
+	<div id="topbar">Level 3 <span class="score">Score 12,450</span></div>
+	<div id="minimap"/>
+	<div id="health"><div class="fill"/></div>
+</body>
+</rml>

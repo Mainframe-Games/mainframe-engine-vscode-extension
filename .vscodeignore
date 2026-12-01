@@ -1,0 +1,6 @@
+sample/**
+test.js
+docs/**
+.superpowers/**
+.gitignore
+*.vsix

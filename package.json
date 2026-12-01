@@ -1,0 +1,82 @@
+{
+  "name": "mainframe-vscode",
+  "displayName": "Mainframe",
+  "description": "Mainframe engine tools: engine-rendered previews of RmlUi documents and scenes, file icons, JSON highlighting for Mainframe files.",
+  "version": "0.1.4",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization", "Programming Languages"],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true }
+  },
+  "contributes": {
+    "languages": [
+      { "id": "json", "extensions": [".mfscene", ".mfres", ".mfproj"] }
+    ],
+    "configuration": {
+      "title": "Mainframe",
+      "properties": {
+        "mainframe.resolution": {
+          "type": "string",
+          "default": "1920x1080",
+          "pattern": "^\\d+x\\d+$",
+          "markdownDescription": "Screen size for the Draft preview when `project.mfproj` has no `ui.referenceResolution` (`WIDTHxHEIGHT`, 1dp = 1px)."
+        },
+        "mainframe.runProject": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "`.csproj` that launches the game for Engine previews, relative to the folder holding `project.mfproj`. Empty: the project whose code calls `GameHost.Run`."
+        }
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "mainframe.rmlPreview",
+        "displayName": "Mainframe Preview",
+        "selector": [{ "filenamePattern": "*.rml" }],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      { "command": "mainframe.openSource", "title": "Open Source", "category": "Mainframe", "icon": "$(go-to-file)" },
+      { "command": "mainframe.showPreview", "title": "Open Preview", "category": "Mainframe", "icon": "$(open-preview)" },
+      { "command": "mainframe.showPreviewToSide", "title": "Open Preview to the Side", "category": "Mainframe", "icon": "$(open-preview)" },
+      { "command": "mainframe.showEngine", "title": "Show Engine Render", "category": "Mainframe", "icon": "$(device-desktop)" },
+      { "command": "mainframe.showDraft", "title": "Show Draft Preview", "category": "Mainframe", "icon": "$(edit)" },
+      { "command": "mainframe.pickScene", "title": "Choose Scene…", "category": "Mainframe", "icon": "$(list-selection)" },
+      { "command": "mainframe.rerender", "title": "Render Again", "category": "Mainframe", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/ && activeCustomEditorId != mainframe.rmlPreview", "group": "navigation" },
+        { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview", "group": "navigation@9" },
+        { "command": "mainframe.showEngine", "when": "mainframe.previewActive && mainframe.previewMode == draft", "group": "navigation@1" },
+        { "command": "mainframe.showDraft", "when": "mainframe.previewActive && mainframe.previewMode == engine && mainframe.previewKind == rml", "group": "navigation@1" },
+        { "command": "mainframe.pickScene", "when": "mainframe.previewActive && mainframe.previewMode == engine && mainframe.previewKind == rml", "group": "navigation@2" },
+        { "command": "mainframe.rerender", "when": "mainframe.previewActive && mainframe.previewMode == engine", "group": "navigation@3" }
+      ],
+      "explorer/context": [
+        { "command": "mainframe.showPreview", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/", "group": "navigation" }
+      ],
+      "commandPalette": [
+        { "command": "mainframe.showPreview", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
+        { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
+        { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview" },
+        { "command": "mainframe.showEngine", "when": "mainframe.previewActive && mainframe.previewMode == draft" },
+        { "command": "mainframe.showDraft", "when": "mainframe.previewActive && mainframe.previewMode == engine && mainframe.previewKind == rml" },
+        { "command": "mainframe.pickScene", "when": "mainframe.previewActive && mainframe.previewMode == engine && mainframe.previewKind == rml" },
+        { "command": "mainframe.rerender", "when": "mainframe.previewActive && mainframe.previewMode == engine" }
+      ]
+    },
+    "keybindings": [
+      { "command": "mainframe.showPreviewToSide", "key": "ctrl+k v", "mac": "cmd+k v", "when": "editorTextFocus && resourceExtname =~ /^\\.(rml|mfscene)$/" },
+      { "command": "mainframe.showPreview", "key": "ctrl+shift+v", "mac": "cmd+shift+v", "when": "editorTextFocus && resourceExtname =~ /^\\.(rml|mfscene)$/" }
+    ]
+  },
+  "scripts": {
+    "test": "node test.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+  }
+}

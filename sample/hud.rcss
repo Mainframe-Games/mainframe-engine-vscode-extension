@@ -1,0 +1,38 @@
+body {
+	width: 100%;
+	height: 100%;
+	font-size: 14dp;
+	color: #e8f1ff;
+}
+#topbar {
+	display: block;
+	position: absolute;
+	top: 12dp; left: 12dp; right: 12dp;
+	height: 40dp;
+	padding: 0 12dp;
+	line-height: 40dp;
+	decorator: horizontal-gradient( #1b2a44ee #1b2a4400 );
+	border-radius: 6dp;
+}
+#health {
+	display: block;
+	position: absolute;
+	bottom: 20dp; left: 20dp;
+	width: 240dp; height: 18dp;
+	background-color: rgba(0, 0, 0, 160);
+	border: 2dp #ffffff55;
+	border-radius: 4dp;
+}
+#health .fill {
+	display: block;
+	width: 70%; height: 100%;
+	background-color: #e0403a;
+}
+#minimap {
+	display: block;
+	position: absolute;
+	top: 64dp; right: 20dp;
+	width: 96dp; height: 96dp;
+	decorator: image( checker.png );
+	border: 3dp #e8f1ff;
+}
