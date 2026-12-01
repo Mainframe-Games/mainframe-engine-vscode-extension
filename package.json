@@ -50,6 +50,7 @@
     "commands": [
       { "command": "mainframe.play", "title": "Play Mainframe Game", "category": "Mainframe", "icon": "icons/play.svg" },
       { "command": "mainframe.debug", "title": "Debug Mainframe Game", "category": "Mainframe", "icon": "icons/debug.svg" },
+      { "command": "mainframe.playScene", "title": "Play This Mainframe Scene", "category": "Mainframe", "icon": "icons/play-scene.svg" },
       { "command": "mainframe.openSource", "title": "Open Source", "category": "Mainframe", "icon": "$(go-to-file)" },
       { "command": "mainframe.showPreview", "title": "Open Preview", "category": "Mainframe", "icon": "$(open-preview)" },
       { "command": "mainframe.showPreviewToSide", "title": "Open Preview to the Side", "category": "Mainframe", "icon": "$(open-preview)" },
@@ -62,6 +63,7 @@
       "editor/title": [
         { "command": "mainframe.play", "when": "mainframe.hasProject", "group": "navigation@-2" },
         { "command": "mainframe.debug", "when": "mainframe.hasProject", "group": "navigation@-1" },
+        { "command": "mainframe.playScene", "when": "resourceExtname == .mfscene", "group": "navigation@-3" },
         { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/ && activeCustomEditorId != mainframe.rmlPreview", "group": "navigation" },
         { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview", "group": "navigation@9" },
         { "command": "mainframe.showEngine", "when": "mainframe.previewActive && mainframe.previewMode == draft", "group": "navigation@1" },
@@ -75,6 +77,7 @@
       "commandPalette": [
         { "command": "mainframe.play", "when": "mainframe.hasProject" },
         { "command": "mainframe.debug", "when": "mainframe.hasProject" },
+        { "command": "mainframe.playScene", "when": "resourceExtname == .mfscene" },
         { "command": "mainframe.showPreview", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
         { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
         { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview" },

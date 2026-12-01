@@ -46,14 +46,15 @@ const targetPath = (projectDir, runProject) => new Promise((resolve) => {
     (err, out) => resolve(err ? null : out.trim()));
 });
 
-async function play({ debug }) {
+// scene: a .mfscene Uri to start in (passed as --scene), else the project's main scene.
+async function play({ debug, scene }) {
   if (!vscode.extensions.getExtension('ms-dotnettools.csharp')) {
     const choice = await vscode.window.showErrorMessage('Play and Debug need the C# extension (ms-dotnettools.csharp).', 'Show Extension');
     if (choice) vscode.commands.executeCommand('workbench.extensions.search', 'ms-dotnettools.csharp');
     return;
   }
-  const projectDir = await pickProject();
-  if (!projectDir) return void vscode.window.showInformationMessage('No project.mfproj found in this workspace.');
+  const projectDir = scene ? findProject(scene.fsPath) : await pickProject();
+  if (!projectDir) return void vscode.window.showInformationMessage(`No project.mfproj found ${scene ? 'above this scene' : 'in this workspace'}.`);
   const runProject = vscode.workspace.getConfiguration('mainframe').get('runProject') || findRunProject(projectDir);
   if (!runProject) return void vscode.window.showErrorMessage('No .csproj that calls GameHost.Run was found. Set "mainframe.runProject" to the game\'s launcher project.');
 
@@ -71,8 +72,9 @@ async function play({ debug }) {
   await vscode.debug.startDebugging(vscode.workspace.getWorkspaceFolder(vscode.Uri.file(projectDir)), {
     type: 'coreclr',
     request: 'launch',
-    name: `${debug ? 'Debug' : 'Play'} ${path.basename(projectDir)}`,
+    name: `${debug ? 'Debug' : 'Play'} ${scene ? path.basename(scene.fsPath) : path.basename(projectDir)}`,
     program,
+    args: scene ? ['--scene', path.relative(projectDir, scene.fsPath).split(path.sep).join('/')] : [],
     cwd: projectDir, // same working folder as the Engine preview's `dotnet run`
     console: 'internalConsole',
     mainframe: true,
@@ -90,6 +92,11 @@ function registerPlay(context) {
     vscode.debug.onDidTerminateDebugSession((s) => sessions.delete(s)),
     vscode.commands.registerCommand('mainframe.play', () => play({ debug: false })),
     vscode.commands.registerCommand('mainframe.debug', () => play({ debug: true })),
+    // From the editor title (uri given) or the palette (the active .mfscene editor).
+    vscode.commands.registerCommand('mainframe.playScene', (uri) => {
+      const scene = uri instanceof vscode.Uri ? uri : vscode.window.activeTextEditor?.document.uri;
+      if (scene && scene.fsPath.toLowerCase().endsWith('.mfscene')) play({ debug: false, scene });
+    }),
   );
 }
 
