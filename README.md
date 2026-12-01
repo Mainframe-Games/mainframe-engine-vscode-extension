@@ -8,6 +8,7 @@ VS Code tools for **Mainframe engine** projects. See your game UI and scenes exa
 |---|---|
 | **Engine preview** | The real engine renders a scene (with your RmlUi HUD on top) and the frame appears next to your code. Pixel-exact: same renderer, shaders, fonts and scene logic as the game. |
 | **Draft preview** | An instant HTML approximation of an `.rml` document that updates as you type, laid out at your game's resolution. |
+| **Play and Debug** | ▶ Play and 🐞 Debug buttons at the top of every editor build the game and start it. Debug runs it under the C# debugger: breakpoints, stepping and variables work in the game's and the engine's `.cs` files. Pressing again restarts the game. |
 | **Scene preview** | Open any `.mfscene` and render it through the engine. |
 | **File icons** | Distinct icons for `.rml`, `.rcss`, `.mfscene`, `.mfres` and `.mfproj` (vscode-icons theme). |
 | **Syntax highlighting** | `.mfscene`, `.mfres` and `.mfproj` get JSON highlighting, folding, formatting and bracket matching. |
@@ -61,6 +62,7 @@ The side preview follows whichever `.rml` or `.mfscene` editor has focus, like t
 
 - A Mainframe project: a folder with `project.mfproj` above the file you preview.
 - The [.NET SDK](https://dotnet.microsoft.com/download) for the Engine view (found on `PATH` or in the usual install folders).
+- The [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) for Play and Debug.
 - The Draft view and file features need nothing else.
 
 ## Settings

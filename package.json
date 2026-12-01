@@ -14,6 +14,7 @@
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Visualization", "Programming Languages", "Other"],
   "main": "./extension.js",
+  "activationEvents": ["workspaceContains:**/project.mfproj"],
   "capabilities": {
     "untrustedWorkspaces": { "supported": true }
   },
@@ -33,7 +34,7 @@
         "mainframe.runProject": {
           "type": "string",
           "default": "",
-          "markdownDescription": "`.csproj` that launches the game for Engine previews, relative to the folder holding `project.mfproj`. Empty: the project whose code calls `GameHost.Run`."
+          "markdownDescription": "`.csproj` that launches the game for Engine previews and Play/Debug, relative to the folder holding `project.mfproj`. Empty: the project whose code calls `GameHost.Run`."
         }
       }
     },
@@ -45,7 +46,10 @@
         "priority": "option"
       }
     ],
+    "taskDefinitions": [{ "type": "mainframe", "properties": {} }],
     "commands": [
+      { "command": "mainframe.play", "title": "Play Game", "category": "Mainframe", "icon": "$(play)" },
+      { "command": "mainframe.debug", "title": "Debug Game", "category": "Mainframe", "icon": "$(debug-alt)" },
       { "command": "mainframe.openSource", "title": "Open Source", "category": "Mainframe", "icon": "$(go-to-file)" },
       { "command": "mainframe.showPreview", "title": "Open Preview", "category": "Mainframe", "icon": "$(open-preview)" },
       { "command": "mainframe.showPreviewToSide", "title": "Open Preview to the Side", "category": "Mainframe", "icon": "$(open-preview)" },
@@ -56,6 +60,8 @@
     ],
     "menus": {
       "editor/title": [
+        { "command": "mainframe.play", "when": "mainframe.hasProject", "group": "navigation@-2" },
+        { "command": "mainframe.debug", "when": "mainframe.hasProject", "group": "navigation@-1" },
         { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/ && activeCustomEditorId != mainframe.rmlPreview", "group": "navigation" },
         { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview", "group": "navigation@9" },
         { "command": "mainframe.showEngine", "when": "mainframe.previewActive && mainframe.previewMode == draft", "group": "navigation@1" },
@@ -67,6 +73,8 @@
         { "command": "mainframe.showPreview", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/", "group": "navigation" }
       ],
       "commandPalette": [
+        { "command": "mainframe.play", "when": "mainframe.hasProject" },
+        { "command": "mainframe.debug", "when": "mainframe.hasProject" },
         { "command": "mainframe.showPreview", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
         { "command": "mainframe.showPreviewToSide", "when": "resourceExtname =~ /^\\.(rml|mfscene)$/" },
         { "command": "mainframe.openSource", "when": "activeCustomEditorId == mainframe.rmlPreview" },

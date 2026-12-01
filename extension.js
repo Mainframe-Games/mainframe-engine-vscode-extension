@@ -6,6 +6,7 @@ const { convertRml } = require('./convert');
 const { findFonts } = require('./fonts');
 const { findProject, readProject, previewRoot } = require('./project');
 const { findRunProject, listScenes, guessScene, renderQueued, isBuildOutput } = require('./engine');
+const { registerPlay } = require('./play');
 
 const ICON = vscode.Uri.file(path.join(__dirname, 'icons', 'file_type_rml.svg'));
 const SCENE_ICON = vscode.Uri.file(path.join(__dirname, 'icons', 'file_type_mfscene.svg'));
@@ -223,6 +224,7 @@ async function showPreview(uri, column) {
 
 function activate(context) {
   ctx = context;
+  registerPlay(context);
   const onActive = (fn) => () => active && fn(active);
   context.subscriptions.push(
     vscode.commands.registerCommand('mainframe.showPreview', (uri) => showPreview(uri, vscode.ViewColumn.Active)),

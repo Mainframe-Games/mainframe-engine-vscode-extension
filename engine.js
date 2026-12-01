@@ -127,4 +127,4 @@ function renderQueued(opts) {
 // Folders the game's own build writes (and the folders themselves): changes there must not trigger a render.
 const isBuildOutput = (p) => /[\\/](bin|obj|\.mainframe|\.git|\.vs)([\\/]|$)|\.log$/i.test(p);
 
-module.exports = { findRunProject, listScenes, guessScene, renderFrame, renderQueued, isBuildOutput };
+module.exports = { findRunProject, listScenes, guessScene, renderFrame, renderQueued, isBuildOutput, findDotnet };
