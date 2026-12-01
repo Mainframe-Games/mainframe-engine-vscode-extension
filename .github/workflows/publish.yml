@@ -20,20 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # version commit, tag and GitHub release
+      id-token: write # Marketplace Trusted Publishing (OIDC), no stored token
     env:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
       BUMP: ${{ inputs.bump }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Marketplace token
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::error::Repository secret VSCE_PAT is not set (Azure DevOps token with Marketplace > Manage scope)"
-            exit 1
-          fi
       - name: Test
         run: node test.js
       - name: Bump version
@@ -46,7 +40,7 @@ jobs:
       - name: Package
         run: npx --yes @vscode/vsce package
       - name: Publish to the Visual Studio Marketplace
-        run: npx --yes @vscode/vsce publish --packagePath ./*.vsix
+        run: npx --yes @vscode/vsce publish --oidc --packagePath ./*.vsix
       - name: Push version commit and tag
         run: git push origin HEAD:main "${{ steps.version.outputs.tag }}"
       - name: GitHub release

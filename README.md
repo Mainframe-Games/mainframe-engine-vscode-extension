@@ -102,7 +102,7 @@ npm run versions         # published versions (one GitHub release per Marketplac
 
 ### Releasing
 
-Publishing is manual. GitHub > Actions > **Publish** > Run workflow, pick `patch`, `minor` or `major`. The workflow runs the tests, bumps `package.json`, publishes to the Visual Studio Marketplace, pushes the `Release vX.Y.Z` commit and `vX.Y.Z` tag to `main`, and creates a GitHub release with the `.vsix`. It needs the repository secret `VSCE_PAT` (Azure DevOps token with Marketplace > Manage scope).
+Publishing is manual. GitHub > Actions > **Publish** > Run workflow, pick `patch`, `minor` or `major`. The workflow runs the tests, bumps `package.json`, publishes to the Visual Studio Marketplace, pushes the `Release vX.Y.Z` commit and `vX.Y.Z` tag to `main`, and creates a GitHub release with the `.vsix`. It signs in with Marketplace Trusted Publishing (GitHub OIDC), so there is no token secret: the `mainframe-games` publisher has a Trusted Publishing policy for this repository and `publish.yml`.
 
 `package.json`'s version is always the latest published version.
 
