@@ -6,3 +6,4 @@ docs/**
 .gitignore
 images/icon.svg
 *.vsix
+scripts/**

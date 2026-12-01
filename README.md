@@ -92,12 +92,19 @@ The icons are for the **vscode-icons** theme, which only takes custom icons from
 ## Development
 
 ```bash
-node test.js                       # converter, project discovery and engine runner tests
-npm run package                    # builds mainframe-engine-extension-<version>.vsix
-code --install-extension mainframe-engine-extension-*.vsix
+npm test                 # converter, project discovery and engine runner tests (CI runs these on every push and PR)
+npm run install-dev      # install this working tree into your VS Code as "Mainframe Engine Extension (Dev)"
+npm run package          # build mainframe-engine-extension-<version>.vsix
+npm run versions         # published versions (one GitHub release per Marketplace version)
 ```
 
-Releases: push a `v*` tag matching `package.json`'s version (e.g. `v0.2.0`) and CI publishes to the Visual Studio Marketplace.
+`install-dev` replaces the Marketplace build with a `<next patch>-dev.<timestamp>` build of the current files, committed or not. Run it after each change, then **Developer: Reload Window** in the project you are testing in. A VSIX install is pinned, so the Marketplace does not update over it. To go back to the public build, install it from the Extensions view.
+
+### Releasing
+
+Publishing is manual. GitHub > Actions > **Publish** > Run workflow, pick `patch`, `minor` or `major`. The workflow runs the tests, bumps `package.json`, publishes to the Visual Studio Marketplace, pushes the `Release vX.Y.Z` commit and `vX.Y.Z` tag to `main`, and creates a GitHub release with the `.vsix`. It needs the repository secret `VSCE_PAT` (Azure DevOps token with Marketplace > Manage scope).
+
+`package.json`'s version is always the latest published version.
 
 ## License
 

@@ -1,0 +1,55 @@
+name: Publish
+
+# Manual only: GitHub > Actions > Publish > Run workflow. Bumps package.json, publishes to the
+# Visual Studio Marketplace, then pushes the version commit + tag and creates a GitHub release.
+# Every GitHub release is a version that is public on the Marketplace.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+concurrency: publish
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # version commit, tag and GitHub release
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      BUMP: ${{ inputs.bump }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Marketplace token
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::error::Repository secret VSCE_PAT is not set (Azure DevOps token with Marketplace > Manage scope)"
+            exit 1
+          fi
+      - name: Test
+        run: node test.js
+      - name: Bump version
+        id: version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm version "$BUMP" -m "Release v%s"
+          echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Package
+        run: npx --yes @vscode/vsce package
+      - name: Publish to the Visual Studio Marketplace
+        run: npx --yes @vscode/vsce publish --packagePath ./*.vsix
+      - name: Push version commit and tag
+        run: git push origin HEAD:main "${{ steps.version.outputs.tag }}"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ steps.version.outputs.tag }}" ./*.vsix --title "${{ steps.version.outputs.tag }}" --generate-notes
